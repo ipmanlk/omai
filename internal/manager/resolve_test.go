@@ -204,6 +204,7 @@ func TestResolveAppEmptyQuery(t *testing.T) {
 }
 
 func TestResolveAppGeneratedIDSegment(t *testing.T) {
+	t.Setenv("PATH", t.TempDir())
 	manager := newResolveTestManager(t)
 	appID := installNamedApp(t, manager, "Text Editor", "", "editor")
 	if !strings.HasPrefix(appID, "local.text-editor.") {
