@@ -20,7 +20,7 @@ for inspection, import, and local launch.
 
 Download the Linux binary for your architecture from the repository's
 [GitHub Releases page](../../releases/latest).
-Release assets include a SHA-256 manifest and a keyless Sigstore signature for
+Release assets include a SHA-256 manifest and a keyless Sigstore bundle for
 that manifest.
 
 To build from source, use Go 1.27.1 or newer:
@@ -212,16 +212,15 @@ trust prompts or executable-file policies.
 
 ## Release verification
 
-Releases publish `omai-linux-amd64`, `omai-linux-arm64`, `SHA256SUMS`, and the
-Sigstore signature and certificate for the checksum manifest. Verify the
-manifest signature with the identity of this repository's release workflow:
+Releases publish `omai-linux-amd64`, `omai-linux-arm64`, `SHA256SUMS`, and a
+Sigstore bundle for the checksum manifest. Verify the manifest signature with
+the identity of this repository's release workflow:
 
 ```sh
 cosign verify-blob \
   --certificate-identity-regexp 'https://github.com/ipmanlk/omai/.github/workflows/release.yml@refs/tags/v.*' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --signature SHA256SUMS.sig \
-  --certificate SHA256SUMS.pem \
+  --bundle SHA256SUMS.sigstore.json \
   SHA256SUMS
 sha256sum --check SHA256SUMS
 ```

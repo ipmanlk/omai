@@ -80,8 +80,7 @@ jobs:
           cd dist
           sha256sum omai-linux-amd64 omai-linux-arm64 > SHA256SUMS
           cosign sign-blob --yes \
-            --output-signature SHA256SUMS.sig \
-            --output-certificate SHA256SUMS.pem \
+            --bundle SHA256SUMS.sigstore.json \
             SHA256SUMS
       - name: Publish GitHub release
         env:
@@ -91,8 +90,7 @@ jobs:
             dist/omai-linux-amd64 \
             dist/omai-linux-arm64 \
             dist/SHA256SUMS \
-            dist/SHA256SUMS.sig \
-            dist/SHA256SUMS.pem \
+            dist/SHA256SUMS.sigstore.json \
             --repo "${GITHUB_REPOSITORY}" \
             --verify-tag \
             --generate-notes
