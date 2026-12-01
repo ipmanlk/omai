@@ -5,6 +5,18 @@ imports images without running them, keeps a flat command-name-based store,
 and creates user-owned desktop launchers. It does not need root privileges.
 It installs no daemon, service, timer, telemetry, or automatic update check.
 
+## Install
+
+Install the latest release binary in `~/.local/bin`; the command uses `curl`
+or `wget`, whichever is available:
+
+```sh
+arch=$(case "$(uname -m)" in x86_64|amd64) echo amd64;; aarch64|arm64) echo arm64;; *) echo "Unsupported architecture" >&2; exit 1;; esac) && url="https://github.com/ipmanlk/omai/releases/latest/download/omai-linux-${arch}" && mkdir -p "$HOME/.local/bin" && if command -v curl >/dev/null 2>&1; then curl -fL "$url" -o "$HOME/.local/bin/omai"; elif command -v wget >/dev/null 2>&1; then wget "$url" -O "$HOME/.local/bin/omai"; else echo "Install curl or wget, then try again." >&2; exit 1; fi && chmod +x "$HOME/.local/bin/omai"
+```
+
+Make sure `~/.local/bin` is on your `PATH`, then run `omai --help`. For
+checksum and signature verification, see [Release verification](#release-verification).
+
 ## Supported systems
 
 - Linux on `amd64` and `arm64`
