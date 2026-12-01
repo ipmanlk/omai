@@ -1,0 +1,5 @@
+/omai
+/dist/
+/coverage.out
+*.test
+/artifacts/
